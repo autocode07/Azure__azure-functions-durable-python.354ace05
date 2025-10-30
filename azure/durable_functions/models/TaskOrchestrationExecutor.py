@@ -181,19 +181,6 @@ class TaskOrchestrationExecutor:
 
         # get target task
         key = getattr(event, id_key)
-        try:
-            task: Union[TaskBase, List[TaskBase]] = self.context.open_tasks.pop(key)
-            if isinstance(task, list):
-                task_list = task
-                task = task_list.pop()
-                if len(task_list) > 0:
-                    self.context.open_tasks[key] = task_list
-        except KeyError:
-            warning = f"Potential duplicate Task completion for TaskId: {key}"
-            warnings.warn(warning)
-            self.context.deferred_tasks[key] = lambda: self.set_task_value(
-                event, is_success, id_key)
-            return
 
         if is_success:
             # retrieve result
