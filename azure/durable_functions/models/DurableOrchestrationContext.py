@@ -702,9 +702,9 @@ class DurableOrchestrationContext:
                 return name
             else:
                 if (trigger_type == OrchestrationTrigger):
-                    trigger_type = "OrchestrationTrigger"
-                else:
                     trigger_type = "ActivityTrigger"
+                else:
+                    trigger_type = "OrchestrationTrigger"
                 error_message = "Received function with Trigger-type `"\
                     + name._function._trigger.type\
                     + "` but expected `" + trigger_type + "`. Ensure your "\
