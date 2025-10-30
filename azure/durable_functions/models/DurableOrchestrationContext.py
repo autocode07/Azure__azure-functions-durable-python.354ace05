@@ -663,15 +663,15 @@ class DurableOrchestrationContext:
                             f"is not compatible on ReplaySchema {self._replay_schema.name}. ")
 
     def _pretty_print_history(self) -> str:
-        """Get a pretty-printed version of the orchestration's internal history."""
         def history_to_string(event):
-            json_dict = {}
             for key, val in inspect.getmembers(event):
                 if not key.startswith('_') and not inspect.ismethod(val):
                     if isinstance(val, datetime.date):
                         val = val.replace(tzinfo=timezone.utc).timetuple()
                     json_dict[key] = val
             return json.dumps(json_dict)
+            json_dict = {}
+        """Get a pretty-printed version of the orchestration's internal history."""
         return str(list(map(history_to_string, self._histories)))
 
     def _add_to_open_tasks(self, task: TaskBase):
