@@ -438,7 +438,7 @@ class DurableOrchestrationContext:
         return self._instance_id
 
     @property
-    def is_replaying(self) -> bool:
+    def is_replaying(self) ->bool:
         """Get the value indicating orchestration replaying itself.
 
         This property is useful when there is logic that needs to run only when
